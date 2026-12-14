@@ -1,0 +1,176 @@
+{
+  "tasks": [
+    {
+      "title": "Run through the interview demo",
+      "description": "Walk through Dayleaf from sign-in to the task board and Notebook.",
+      "status": "todo",
+      "subtasks": [
+        {
+          "title": "Sign in and open the task board",
+          "completed": false
+        },
+        {
+          "title": "Complete a task checklist",
+          "completed": false
+        },
+        {
+          "title": "Show Notebook folder and tag filters",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "title": "Prepare a fresh setup walkthrough",
+      "description": "Explain how to run Dayleaf locally.",
+      "status": "todo",
+      "subtasks": [
+        {
+          "title": "List Node.js and MongoDB prerequisites",
+          "completed": false
+        },
+        {
+          "title": "Review environment variables",
+          "completed": false
+        },
+        {
+          "title": "Practice starting both servers",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "title": "Check the task workflow",
+      "description": "Verify that the board reflects status changes.",
+      "status": "in-progress",
+      "subtasks": [
+        {
+          "title": "Create a task with a checklist",
+          "completed": true
+        },
+        {
+          "title": "Check that the first subtask starts the task",
+          "completed": true
+        },
+        {
+          "title": "Check that the final subtask completes the task",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "title": "Prepare interview talking points",
+      "description": "Explain one task update from the frontend to the database.",
+      "status": "in-progress",
+      "subtasks": [
+        {
+          "title": "Outline the React request",
+          "completed": true
+        },
+        {
+          "title": "Explain the ownership check",
+          "completed": false
+        },
+        {
+          "title": "Describe how the board updates",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "title": "Verify sign-in and task privacy",
+      "description": "Check sessions and access using two test accounts.",
+      "status": "done",
+      "subtasks": [
+        {
+          "title": "Confirm sign-in survives a refresh",
+          "completed": true
+        },
+        {
+          "title": "Confirm tasks are private to their owner",
+          "completed": true
+        },
+        {
+          "title": "Confirm sign-out ends the session",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "title": "Organize the Notebook demo",
+      "description": "Prepare sample notes with folders and tags.",
+      "status": "done",
+      "subtasks": [
+        {
+          "title": "Create notes in multiple folders",
+          "completed": true
+        },
+        {
+          "title": "Reuse a tag across folders",
+          "completed": true
+        },
+        {
+          "title": "Verify note search",
+          "completed": true
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Dayleaf Feature Overview",
+      "folder": "Dayleaf Project",
+      "tags": [
+        "dayleaf",
+        "reference"
+      ],
+      "body": "## Demo checklist\n- [ ] Sign in and open the task board.\n- [ ] Show a task moving across columns.\n- [ ] Open Notebook and filter by a folder and tag."
+    },
+    {
+      "title": "Task Board Test Plan",
+      "folder": "Dayleaf Project",
+      "tags": [
+        "dayleaf",
+        "testing",
+        "checklist"
+      ],
+      "body": "## Core behavior\n- [ ] Create a task with subtasks.\n- [ ] Check the first and last items.\n- [ ] Refresh to verify the status persists."
+    },
+    {
+      "title": "Dayleaf Interview Walkthrough",
+      "folder": "Interview Prep",
+      "tags": [
+        "dayleaf",
+        "interview",
+        "checklist"
+      ],
+      "body": "## Trace a task update\n- React sends an update with the session cookie.\n- Express checks the signed-in user and task ownership.\n- MongoDB stores the update and React renders the new status."
+    },
+    {
+      "title": "Interview Practice Questions",
+      "folder": "Interview Prep",
+      "tags": [
+        "interview",
+        "reference"
+      ],
+      "body": "## Questions to practice\n- How are passwords stored?\n- How does the API check task ownership?\n- How would you support shared workspaces?"
+    },
+    {
+      "title": "Weekly Planning Template",
+      "folder": "Personal Planning",
+      "tags": [
+        "planning",
+        "checklist"
+      ],
+      "body": "## Top priorities\n- [ ] Choose an outcome for the week.\n- [ ] Break larger work into small steps.\n- [ ] Leave time for review."
+    },
+    {
+      "title": "Weekly Review Prompts",
+      "folder": "Personal Planning",
+      "tags": [
+        "planning",
+        "reference"
+      ],
+      "body": "## Look back\nWhat went well? What took longer than expected?\n\n## Look ahead\nChoose one thing to repeat and one thing to improve."
+    }
+  ]
+}

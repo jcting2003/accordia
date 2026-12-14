@@ -61,6 +61,21 @@ Open [Dayleaf](http://localhost:5173/) and register an account. The backend's [h
 
 To run either service by itself, use `npm run dev:frontend` or `npm run dev:backend` from the root.
 
+## Load sample tasks and notes
+
+Use your own MongoDB database in `backend/.env`. For MongoDB running locally, an example URI is `mongodb://127.0.0.1:27017/dayleaf`. For Atlas, use your own cluster connection string with a database name.
+
+1. Start the app and register a demo account.
+2. In a second terminal at the repository root, run the command below with the email you registered.
+3. Sign in with that account and refresh the task board and Notebook.
+
+```sh
+npm run seed -- reviewer@example.com
+```
+
+The command adds **six tasks** with subtasks, two per board column, and **six notes** across three folders with tags. It assigns the demo data to the selected account. Running the command again skips existing samples and preserves your edits.
+
+
 ## Interview demo
 
 1. Register or sign in and refresh to demonstrate that the session persists.
