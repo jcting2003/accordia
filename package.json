@@ -1,0 +1,14 @@
+{
+  "name": "dayleaf",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --names API,WEB \"npm --prefix backend run dev\" \"npm --prefix frontend run dev -- --strictPort\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev -- --strictPort",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5"
+  }
+}

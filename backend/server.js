@@ -12,6 +12,7 @@ const authRoutes = require("./routes/auth");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 const taskRoutes = require("./routes/tasks");
+const noteRoutes = require("./routes/notes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -48,12 +49,13 @@ app.use(
 );
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/notes", noteRoutes);
 
 // Confirm that the API server is running.
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "ok",
-    message: "Accordia API is running",
+    message: "Dayleaf API is running",
   });
 });
 
@@ -66,7 +68,7 @@ async function startServer() {
     console.log("Connected to MongoDB");
 
     app.listen(PORT, () => {
-      console.log(`Accordia API running at http://localhost:${PORT}`);
+      console.log(`Dayleaf API running at http://localhost:${PORT}`);
     });
   } catch (error) {
     console.error("MongoDB connection failed:", error.name);
