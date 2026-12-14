@@ -1,10 +1,13 @@
 import { useState } from "react";
 import DashboardPage from "../pages/DashboardPage";
 import NotebookPage from "../pages/NotebookPage";
+import QuickNote from "./QuickNote";
+import dayleafLogo from "../assets/dayleaf-logo.png";
 
 export default function Workspace({ user, onLogout, busy, error }) {
   const [page, setPage] = useState("tasks");
   const [openedNotebook, setOpenedNotebook] = useState(false);
+  const [notebookRefresh, setNotebookRefresh] = useState(0);
 
   function showNotebook() {
     setOpenedNotebook(true);
@@ -14,7 +17,10 @@ export default function Workspace({ user, onLogout, busy, error }) {
   return (
     <div className="workspace">
       <aside className="workspace-sidebar" aria-label="Dayleaf workspace">
-        <p className="brand">Dayleaf</p>
+        <p className="brand">
+          <img className="brand-logo" src={dayleafLogo} width="28" height="28" alt="" />
+          Dayleaf
+        </p>
         <nav className="workspace-nav" aria-label="Workspace navigation">
           <button
             className="workspace-link"
@@ -51,10 +57,11 @@ export default function Workspace({ user, onLogout, busy, error }) {
         </div>
         {openedNotebook && (
           <div hidden={page !== "notebook"}>
-            <NotebookPage />
+            <NotebookPage refreshVersion={notebookRefresh} />
           </div>
         )}
       </div>
+      <QuickNote onSaved={() => setNotebookRefresh((version) => version + 1)} />
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
+import { requestNotes } from "../api/notes";
 import NoteBodyEditor from "../components/NoteBodyEditor";
 import ConfirmDialog from "../components/ConfirmDialog";
 import NoteOrganization from "../components/NoteOrganization";
 import { parseNote } from "../components/noteFormatting";
 
-const NOTES_URL = "http://localhost:5000/api/notes";
 const blankNote = { title: "", body: "", folder: "", tags: [] };
 
 function noteDraft(note) {
@@ -15,22 +15,7 @@ function formatDate(date) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(date));
 }
 
-async function requestNotes(path = "", options = {}) {
-  const response = await fetch(NOTES_URL + path, {
-    ...options,
-    credentials: "include",
-  });
-
-  if (response.status === 204) return null;
-
-  const data = await response.json();
-  if (!response.ok) {
-    throw new Error(data.message || "Unable to complete the notebook request.");
-  }
-  return data;
-}
-
-export default function NotebookPage() {
+export default function NotebookPage({ refreshVersion }) {
   const [notes, setNotes] = useState([]);
   const [confirmation, setConfirmation] = useState(null);
   const [editorOpen, setEditorOpen] = useState(false);
@@ -69,7 +54,7 @@ export default function NotebookPage() {
 
     loadNotes();
     return () => controller.abort();
-  }, [loadAttempt]);
+  }, [loadAttempt, refreshVersion]);
 
   function discardDraft(action) {
     if (!dirty) {
